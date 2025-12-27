@@ -1,0 +1,50 @@
+﻿@using FinalProject.Application.Common
+
+    @model List<MessageDto>  
+      
+        <section id="main-content">
+            <section class="wrapper">
+                <!--mail inbox start-->
+                <div class="mail-box">
+                
+                    <aside class="lg-side">
+                        <div class="inbox-head">
+                            <h3>صندوق دریافتی</h3>
+                            <form class="pull-right position" action="#">
+                                <div class="input-append">
+                                    <input type="text" placeholder="Search Mail" class="sr-input">
+                                    <button type="button" class="btn sr-btn"><i class="icon-search"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                       
+                            <table class="table table-inbox table-hover">
+                              
+                                    @foreach (var item in Model)
+                                {
+                                    <tr class="unread">
+                                        <td class="inbox-small-cells">
+                                            <input type="checkbox" class="mail-checkbox">
+                                        </td>
+                                <td class="view-message dont-show">@item.SenderName</td>
+                                <td class="view-message dont-show">@item.SenderUserName</td>
+                                <td><a class="link" asp-controller="Message" asp-action="SingleMail" asp-route-idMsg="@item.MessageId">@item.Subject </a></td>
+                                <td class="view-message text-right">@item.Date</td>
+                                    </tr>
+                                }
+                                  
+                                
+                               
+                              
+                            </table>
+                       
+                  </aside>
+                </div>
+                <!--mail inbox end-->
+            </section>
+        </section>
+ 
+
+
+
+

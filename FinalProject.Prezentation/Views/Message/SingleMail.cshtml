@@ -1,0 +1,71 @@
+﻿@using FinalProject.Application.Common
+
+@{
+    
+}
+
+@model MessageDto
+
+<section id="main-content">
+    <section class="wrapper">
+        <!--mail inbox start-->
+        <div class="mail-box">
+
+            <aside class="lg-side">
+                <div class="inbox-head">
+                    <h3 class="card-title">جزییات ایمیل</h3>
+
+                        <div class="card-tools">
+                            <a href="#" class="btn btn-tool" data-toggle="tooltip" title="Previous"><i class="fa fa-chevron-right"></i></a>
+                            <a href="#" class="btn btn-tool" data-toggle="tooltip" title="Next"><i class="fa fa-chevron-left"></i></a>
+                        </div>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body p-0">
+                        <div class="mailbox-read-info">
+                            <h5>@Model.Subject</h5>
+                            <h6>
+                                از : @Model.SenderName
+                             
+                            </h6>
+                            <h6>
+                                به : @Model.ReceiverName
+                               
+                            </h6>
+                        </div>
+                        <!-- /.mailbox-read-info -->
+                     
+                            <!-- /.btn-group -->
+                           
+                        </div>
+                        <!-- /.mailbox-controls -->
+                        <div class="mailbox-read-message">
+                            <p>@Model.Body</p>
+
+                        <p> <span class="mailbox-read-time float-left">@Model.Date</span></p>
+                    </div>
+                        <!-- /.mailbox-read-message -->
+                  
+                    <!-- /.card-body -->
+                  
+                    <!-- /.card-footer -->
+                    <div class="card-footer">
+            @if (Model.IsRemoved == false)
+            {
+                        <a asp-controller="Message" asp-action="RemoveMessage" asp-route-idMsg="@Model.MessageId" class="link-light"><i class="fa fa-trash-o"></i>حذف نامه</a>
+            }
+            else
+            {
+                        <a asp-controller="Message" asp-action="RestoreMessage" asp-route-idMsg="@Model.MessageId" class="link-light"><i class="fa fa-print"></i> بازیابی نامه</a>
+            }
+           
+                    </div>
+                    <!-- /.card-footer -->
+              </aside>
+                <!-- /. box -->
+            </div>
+            <!-- /.col -->
+    </section>
+        <!-- /.row -->
+</section>
+<!-- /.content -->

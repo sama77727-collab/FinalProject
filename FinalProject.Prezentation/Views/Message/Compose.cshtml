@@ -1,0 +1,48 @@
+﻿@model List<SelectListItem>
+<section id="main-content">
+    <section class="wrapper">
+        <!--mail inbox start-->
+        <div class="mail-box">
+            <aside class="sm-side">
+<div class="inbox-body">
+  
+    <!-- Modal -->
+  
+        <div class="modal-dialog">
+            <div class="modal-content">
+               
+                <div class="modal-body">
+                         <form class="form-horizontal" role="form" asp-controller="Message" asp-action="Compose">
+                        <div class="form-group">
+
+                            <select name="ReceiverId" type="text" class="form-control" asp-items="@Model">
+
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-lg-2 control-label">موضوع</label>
+                            <div class="col-lg-10">
+                            <input name="Subject" type="text" class="form-control" id="inputPassword1" placeholder="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-lg-2 control-label">پیام</label>
+                            <div class="col-lg-10">
+                             <input name="Body" type="text" class="form-control" cols="30" rows="10"></input>
+                            </div>
+                                              
+                                <button type="submit" class="btn btn-send">ارسال</button>
+                            </div>
+                    </form>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+
+</aside>
+</div>
+</section>
+</section>
